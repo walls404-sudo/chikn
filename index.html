@@ -200,7 +200,6 @@
       width: 136px;
       height: 86px;
       background:
-        /* Heavy char and soot marks matching reference */
         radial-gradient(ellipse at 22% 72%, rgba(20, 14, 10, 0.92) 0%, transparent 52%),
         radial-gradient(ellipse at 78% 68%, rgba(28, 18, 11, 0.88) 0%, transparent 48%),
         radial-gradient(circle at 52% 85%, rgba(18, 12, 8, 0.9) 0%, transparent 55%),
@@ -296,16 +295,13 @@
       position: relative;
       width: 95%;
       background:
-        /* Rust & grease blotches matching the exact reference photo */
         radial-gradient(circle at 4% 12%, rgba(77, 42, 21, 0.78) 0%, transparent 22%),
         radial-gradient(circle at 95% 22%, rgba(71, 37, 17, 0.88) 0%, transparent 26%),
         radial-gradient(circle at 91% 58%, rgba(82, 45, 22, 0.82) 0%, transparent 24%),
         radial-gradient(circle at 89% 90%, rgba(69, 36, 17, 0.85) 0%, transparent 25%),
         radial-gradient(circle at 6% 82%, rgba(74, 40, 19, 0.78) 0%, transparent 22%),
-        /* Vertical oil drips */
         linear-gradient(90deg, transparent 12%, rgba(82, 48, 25, 0.22) 13%, transparent 14.5%),
         linear-gradient(90deg, transparent 84%, rgba(71, 38, 18, 0.28) 85.2%, transparent 86.5%),
-        /* Aged off-white / pale sage enamel */
         linear-gradient(180deg, #dfdbd0 0%, #cbc7b9 100%);
       border: 3px solid #61594c;
       border-top: none;
@@ -349,7 +345,6 @@
         radial-gradient(circle at 3% 88%, rgba(74, 40, 19, 0.78) 0%, transparent 22%);
     }
 
-    /* Small screw / indicator on far right like photo */
     .panel-rivet {
       position: absolute;
       right: 14px;
@@ -379,7 +374,6 @@
       cursor: pointer;
     }
 
-    /* Grease halo behind each knob */
     .knob-unit::after {
       content: "";
       position: absolute;
@@ -392,7 +386,6 @@
       z-index: -1;
     }
 
-    /* 4-dot burner diagram above each knob */
     .burner-dots {
       display: grid;
       grid-template-columns: repeat(2, 6px);
@@ -412,7 +405,6 @@
     .knob-unit[data-index="4"] .burner-dots span:nth-child(4) { background: #3c362f; }
     .knob-unit[data-index="5"] .burner-dots span:nth-child(2) { background: #3c362f; }
 
-    /* Dial Knobs matching exact colors & angles */
     .knob {
       position: relative;
       width: 48px;
@@ -431,7 +423,6 @@
       filter: brightness(1.06);
     }
 
-    /* Dirty Cream Knobs (1 & 3) */
     .knob.cream {
       background:
         radial-gradient(circle at 72% 76%, rgba(69, 40, 20, 0.55), transparent 52%),
@@ -445,7 +436,6 @@
       border: 1px solid #544c3d;
     }
 
-    /* Worn Black Knobs (2, 4, 5) */
     .knob.black {
       background:
         radial-gradient(circle at 30% 30%, #4d4742, #1f1c1a 72%, #0d0b0a);
@@ -666,7 +656,6 @@
       box-shadow: 0 24px 30px rgba(0, 0, 0, 0.65);
     }
 
-    /* Full-width Chrome Handle with Side Brackets */
     .door-handle {
       position: relative;
       width: 96%;
@@ -693,26 +682,22 @@
     .door-handle::before { left: 4px; }
     .door-handle::after { right: 4px; }
 
-    /* Pleated Floral / Plaid Dish Towel Hanging in Center */
     .dish-towel {
       position: absolute;
       top: 1px;
       width: 132px;
       height: 175px;
       background:
-        /* Vertical fabric folds */
         repeating-linear-gradient(90deg,
           rgba(0, 0, 0, 0.22) 0px,
           rgba(255, 255, 255, 0.25) 7px,
           rgba(0, 0, 0, 0.18) 15px,
           rgba(255, 255, 255, 0.15) 22px
         ),
-        /* Muted vintage floral & plaid pattern */
         radial-gradient(circle at 25% 35%, rgba(168, 92, 92, 0.42) 0%, transparent 18%),
         radial-gradient(circle at 72% 48%, rgba(168, 92, 92, 0.38) 0%, transparent 20%),
         radial-gradient(circle at 48% 72%, rgba(92, 122, 98, 0.42) 0%, transparent 22%),
         radial-gradient(circle at 30% 78%, rgba(168, 92, 92, 0.35) 0%, transparent 16%),
-        /* Grease stains */
         radial-gradient(circle at 60% 60%, rgba(89, 55, 32, 0.28) 0%, transparent 45%),
         linear-gradient(180deg, #dcd5c7 0%, #bab19f 100%);
       border-radius: 3px 3px 8px 8px;
@@ -741,7 +726,6 @@
       animation: towelSway 0.85s ease-in-out;
     }
 
-    /* Dotted Perimeter Frame + Dark Glass Window matching photo */
     .door-window-frame {
       width: 88%;
       height: 205px;
@@ -840,16 +824,16 @@
             </div>
           </div>
 
-          <div class="knob-unit" data-index="4" id="targetKnob">
+          <div class="knob-unit" data-index="4">
             <div class="burner-dots"><span></span><span></span><span></span><span></span></div>
             <div class="knob black" id="knob4Visual" style="transform: rotate(0deg);">
               <div class="knob-ridge"></div>
             </div>
           </div>
 
-          <div class="knob-unit" data-index="5">
+          <div class="knob-unit" data-index="5" id="targetKnob">
             <div class="burner-dots"><span></span><span></span><span></span><span></span></div>
-            <div class="knob black" style="transform: rotate(-56deg);">
+            <div class="knob black" id="knob5Visual" style="transform: rotate(-56deg);">
               <div class="knob-ridge"></div>
             </div>
           </div>
@@ -886,7 +870,7 @@
 
   <script>
     const ovenLower = document.getElementById('ovenLower');
-    const knob4Visual = document.getElementById('knob4Visual');
+    const knob5Visual = document.getElementById('knob5Visual');
     const knobUnits = document.querySelectorAll('.knob-unit');
     const potWrapper = document.getElementById('potWrapper');
     const panWrapper = document.getElementById('panWrapper');
@@ -907,14 +891,12 @@
       return audioCtx;
     }
 
-    // Realistic Metallic & Mechanical Foley Synthesis
     function playRealisticSound(type) {
       try {
         const ctx = getAudioContext();
         const now = ctx.currentTime;
 
         if (type === 'potLid') {
-          // Metallic clang + resonant lid ring
           const freqs = [520, 790, 1240, 1890];
           freqs.forEach((f, idx) => {
             const osc = ctx.createOscillator();
@@ -932,7 +914,6 @@
             osc.stop(now + 0.4);
           });
         } else if (type === 'panScrape') {
-          // Cast-iron scrape + heavy clink
           const bufferSize = ctx.sampleRate * 0.18;
           const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
           const data = noiseBuffer.getChannelData(0);
@@ -956,7 +937,6 @@
           gain.connect(ctx.destination);
           noise.start(now);
 
-          // Heavy iron thud
           const thud = ctx.createOscillator();
           const thudGain = ctx.createGain();
           thud.type = 'sine';
@@ -969,7 +949,6 @@
           thud.start(now);
           thud.stop(now + 0.18);
         } else if (type === 'knobClick') {
-          // Stiff plastic/metal dial detent click
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'triangle';
@@ -984,8 +963,6 @@
           osc.start(now);
           osc.stop(now + 0.055);
         } else if (type === 'doorCreak') {
-          // Latch click + rusty metal hinge creak + heavy door thud
-          // 1. Latch release
           const latch = ctx.createOscillator();
           const latchGain = ctx.createGain();
           latch.type = 'square';
@@ -998,7 +975,6 @@
           latch.start(now);
           latch.stop(now + 0.07);
 
-          // 2. Rusty spring & metal hinge groan
           const creak = ctx.createOscillator();
           const creakFilter = ctx.createBiquadFilter();
           const creakGain = ctx.createGain();
@@ -1013,49 +989,25 @@
 
           creakGain.gain.setValueAtTime(0.001, now + 0.07);
           creakGain.gain.linearRampToValueAtTime(0.11, now + 0.16);
-          creakGain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+          creakGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
 
           creak.connect(creakFilter);
           creakFilter.connect(creakGain);
           creakGain.connect(ctx.destination);
           creak.start(now + 0.07);
-          creak.stop(now + 0.64);
+          creak.stop(now + 0.6);
 
-          // 3. Heavy metal stop thud
-          const stopThud = ctx.createOscillator();
-          const stopGain = ctx.createGain();
-          stopThud.type = 'sine';
-          stopThud.frequency.setValueAtTime(95, now + 0.65);
-          stopThud.frequency.exponentialRampToValueAtTime(38, now + 0.82);
-          stopGain.gain.setValueAtTime(0.26, now + 0.65);
-          stopGain.gain.exponentialRampToValueAtTime(0.001, now + 0.84);
-          stopThud.connect(stopGain);
-          stopGain.connect(ctx.destination);
-          stopThud.start(now + 0.65);
-          stopThud.stop(now + 0.85);
-        } else if (type === 'fabric') {
-          // Soft cloth brush sound
-          const bufferSize = ctx.sampleRate * 0.22;
-          const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-          const data = noiseBuffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
-          }
-          const noise = ctx.createBufferSource();
-          noise.buffer = noiseBuffer;
-
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(650, now);
-
-          const gain = ctx.createGain();
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-
-          noise.connect(filter);
-          filter.connect(gain);
-          gain.connect(ctx.destination);
-          noise.start(now);
+          const thud = ctx.createOscillator();
+          const thudGain = ctx.createGain();
+          thud.type = 'sine';
+          thud.frequency.setValueAtTime(120, now + 0.48);
+          thud.frequency.exponentialRampToValueAtTime(42, now + 0.72);
+          thudGain.gain.setValueAtTime(0.25, now + 0.48);
+          thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+          thud.connect(thudGain);
+          thudGain.connect(ctx.destination);
+          thud.start(now + 0.48);
+          thud.stop(now + 0.76);
         }
       } catch (e) {}
     }
@@ -1077,31 +1029,24 @@
       dishTowel.classList.remove('towel-swing');
       void dishTowel.offsetWidth;
       dishTowel.classList.add('towel-swing');
-      playRealisticSound('fabric');
+      playRealisticSound('knobClick');
     });
 
     knobUnits.forEach((unit) => {
       unit.addEventListener('click', () => {
-        const index = unit.getAttribute('data-index');
+        const idx = unit.dataset.index;
+        playRealisticSound('knobClick');
 
-        if (index === '4') {
+        if (idx === '5') {
           isOpen = !isOpen;
-          playRealisticSound('knobClick');
-          setTimeout(() => playRealisticSound('doorCreak'), 80);
-
-          if (isOpen) {
-            knob4Visual.style.transform = 'rotate(135deg)';
-            ovenLower.classList.add('open');
-          } else {
-            knob4Visual.style.transform = 'rotate(0deg)';
-            ovenLower.classList.remove('open');
-          }
+          knob5Visual.style.transform = isOpen ? 'rotate(34deg)' : 'rotate(-56deg)';
+          ovenLower.classList.toggle('open', isOpen);
+          playRealisticSound('doorCreak');
         } else {
-          playRealisticSound('knobClick');
-          const knob = unit.querySelector('.knob');
-          knob.classList.remove('shake');
-          void knob.offsetWidth;
-          knob.classList.add('shake');
+          const knobEl = unit.querySelector('.knob');
+          knobEl.classList.remove('shake');
+          void knobEl.offsetWidth;
+          knobEl.classList.add('shake');
         }
       });
     });
