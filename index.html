@@ -386,6 +386,69 @@
       z-index: -1;
     }
 
+    /* Small circular key slot above Knob 5 */
+    .key-circle-slot {
+      position: absolute;
+      top: -28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2b241d, #120e0b 85%);
+      border: 2px solid #7d6b57;
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.65),
+        inset 0 2px 4px rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 25;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .key-circle-slot.visible {
+      display: flex;
+      animation: popCircle 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .key-circle-slot.focused {
+      border-color: #e6b46e;
+      box-shadow:
+        0 0 10px rgba(230, 180, 110, 0.55),
+        inset 0 2px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .key-circle-slot.wrong {
+      border-color: #b83b26;
+      animation: circleShake 0.32s ease;
+    }
+
+    .key-circle-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #f5dfb8;
+      font-family: 'Georgia', serif;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 24px;
+      padding: 0;
+      caret-color: #e6b46e;
+    }
+
+    @keyframes popCircle {
+      0% { transform: scale(0.4); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes circleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
     .burner-dots {
       display: grid;
       grid-template-columns: repeat(2, 6px);
@@ -832,6 +895,18 @@
           </div>
 
           <div class="knob-unit" data-index="5" id="targetKnob">
+            <div class="key-circle-slot" id="keyCircleSlot">
+              <input
+                type="text"
+                maxlength="1"
+                class="key-circle-input"
+                id="keyCircleInput"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </div>
             <div class="burner-dots"><span></span><span></span><span></span><span></span></div>
             <div class="knob black" id="knob5Visual" style="transform: rotate(-56deg);">
               <div class="knob-ridge"></div>
@@ -875,6 +950,8 @@
     const potWrapper = document.getElementById('potWrapper');
     const panWrapper = document.getElementById('panWrapper');
     const dishTowel = document.getElementById('dishTowel');
+    const keyCircleSlot = document.getElementById('keyCircleSlot');
+    const keyCircleInput = document.getElementById('keyCircleInput');
 
     let isOpen = false;
     let isPotOpen = false;
@@ -1012,6 +1089,55 @@
       } catch (e) {}
     }
 
+    function openOvenDoor() {
+      isOpen = true;
+      knob5Visual.style.transform = 'rotate(34deg)';
+      ovenLower.classList.add('open');
+      keyCircleSlot.classList.remove('visible', 'focused', 'wrong');
+      keyCircleInput.value = '';
+      playRealisticSound('doorCreak');
+    }
+
+    function closeOvenDoor() {
+      isOpen = false;
+      knob5Visual.style.transform = 'rotate(-56deg)';
+      ovenLower.classList.remove('open');
+      keyCircleInput.value = '';
+      playRealisticSound('doorCreak');
+    }
+
+    keyCircleSlot.addEventListener('click', (e) => {
+      e.stopPropagation();
+      keyCircleInput.focus();
+    });
+
+    keyCircleInput.addEventListener('focus', () => {
+      keyCircleSlot.classList.add('focused');
+    });
+
+    keyCircleInput.addEventListener('blur', () => {
+      keyCircleSlot.classList.remove('focused');
+    });
+
+    keyCircleInput.addEventListener('input', () => {
+      const val = keyCircleInput.value;
+      if (!val) return;
+
+      // Strictly lowercase 'e' only (not 'E' or anything else)
+      if (val === 'e') {
+        openOvenDoor();
+      } else {
+        keyCircleSlot.classList.remove('wrong');
+        void keyCircleSlot.offsetWidth;
+        keyCircleSlot.classList.add('wrong');
+        playRealisticSound('knobClick');
+        setTimeout(() => {
+          keyCircleInput.value = '';
+          keyCircleSlot.classList.remove('wrong');
+        }, 280);
+      }
+    });
+
     potWrapper.addEventListener('click', () => {
       isPotOpen = !isPotOpen;
       potWrapper.classList.toggle('lid-open', isPotOpen);
@@ -1038,10 +1164,16 @@
         playRealisticSound('knobClick');
 
         if (idx === '5') {
-          isOpen = !isOpen;
-          knob5Visual.style.transform = isOpen ? 'rotate(34deg)' : 'rotate(-56deg)';
-          ovenLower.classList.toggle('open', isOpen);
-          playRealisticSound('doorCreak');
+          if (isOpen) {
+            closeOvenDoor();
+          } else {
+            const willShow = !keyCircleSlot.classList.contains('visible');
+            keyCircleSlot.classList.toggle('visible', willShow);
+            if (willShow) {
+              keyCircleInput.value = '';
+              setTimeout(() => keyCircleInput.focus(), 40);
+            }
+          }
         } else {
           const knobEl = unit.querySelector('.knob');
           knobEl.classList.remove('shake');
